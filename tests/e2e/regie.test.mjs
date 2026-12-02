@@ -196,3 +196,26 @@ test('a missing cue list shows a clear error', async () => {
   assert.match(await page.locator('#loadingBar').getAttribute('class'), /hidden/);
   await page.close();
 });
+
+test('static hosting: the desk plays from sons/ without server.py', async () => {
+  const port = PORT + 1000;
+  const statique = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'],
+    { cwd: racine, stdio: 'ignore' });
+  try {
+    const page = await navigateur.newPage();
+    for (let i = 0; ; i++) { // wait for the static server
+      try { await page.goto(`http://127.0.0.1:${port}/cue-player.html`); break; } catch (e) {
+        if (i > 50) throw e;
+        await new Promise(r => setTimeout(r, 100));
+      }
+    }
+    await page.waitForFunction(() => document.getElementById('loadingBar').classList.contains('hidden'));
+    assert.equal(await page.evaluate(() => cachedFiles.size), 4);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Space');
+    await attendre(page, () => songPlaying && audioSong.currentTime > 0.5);
+    await page.close();
+  } finally {
+    statique.kill();
+  }
+});

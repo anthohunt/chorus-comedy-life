@@ -684,7 +684,9 @@ async function preloadAudio() {
   for (const f of fileList) {
     loadText.textContent = `Chargement : ${f.substring(0, 40)}…`;
     try {
-      const resp = await fetch(audioUrl(f));
+      let resp = await fetch(audioUrl(f));
+      // Static hosting (no server.py, e.g. GitHub Pages): the files sit in sons/ next to the page
+      if (resp.status === 404) resp = await fetch('sons/' + encodeURIComponent(f));
       if (resp.ok) {
         audioBlobs[f] = URL.createObjectURL(await resp.blob());
         cachedFiles.add(f);
