@@ -18,6 +18,7 @@
 ### Added
 - Keyboard: Space plays, P pauses, Escape stops, arrows move the selection; rows are focusable.
 - `--cues` option (`CUE_CUES`) to choose the cue list.
+- The page also runs on static hosting (e.g. GitHub Pages): audio falls back to `sons/`.
 - Tests: Python unit tests (server, cue list, `masteriser.sh`) and browser tests with Playwright, run in GitHub Actions.
 
 ### Changed
