@@ -1,0 +1,24 @@
+{
+  "tableaux": [
+    {
+      "name": "Tableau 1 — Vent",
+      "ambiance": "ambiance-vent.mp3",
+      "ambVolume": 40,
+      "songs": [
+        { "name": "Premier <b>morceau</b>", "file": "morceau-accord-do.mp3", "fadeOut": 2 },
+        { "name": "Silence après", "file": "morceau-accord-la.mp3", "fadeOut": 2, "noAmbAfter": true },
+        { "name": "Ambiance dessous", "file": "morceau-accord-do.mp3", "fadeOut": 2, "ambUnder": true }
+      ]
+    },
+    {
+      "name": "Tableau 2 — Café",
+      "ambiance": "ambiance-cafe.mp3",
+      "ambVolume": 60,
+      "songs": [ { "name": "Dernier", "file": "morceau-accord-la.mp3" } ]
+    },
+    {
+      "name": "Tableau 3 — Sans ambiance",
+      "songs": [ { "name": "Seul", "file": "morceau-accord-do.mp3" } ]
+    }
+  ]
+}

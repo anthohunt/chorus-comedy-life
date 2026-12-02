@@ -1,0 +1,11 @@
+{
+  "name": "chorus-comedy-life",
+  "private": true,
+  "description": "End-to-end test dependencies only; the desk itself needs no Node.js.",
+  "scripts": {
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/regie.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
