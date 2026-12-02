@@ -1,21 +1,21 @@
 {
   "tableaux": [
     {
-      "name": "Tableau 1 — Ambiance vent",
+      "name": "Tableau 1 — Vent",
       "ambiance": "ambiance-vent.mp3",
       "ambVolume": 30,
       "songs": [
-        { "name": "Accord de do (ouverture)", "file": "morceau-accord-do.mp3", "ambUnder": false, "fadeOut": 4 },
-        { "name": "Accord de la", "file": "morceau-accord-la.mp3", "fadeIn": 2, "fadeOut": 6, "noAmbAfter": true }
+        { "name": "Accord de do (ouverture)", "file": "morceau-accord-do.mp3", "fadeOut": 4 },
+        { "name": "Accord de la (silence après)", "file": "morceau-accord-la.mp3", "fadeIn": 2, "fadeOut": 4, "noAmbAfter": true }
       ]
     },
     {
-      "name": "Tableau 2 — Ambiance café",
+      "name": "Tableau 2 — Café",
       "ambiance": "ambiance-cafe.mp3",
       "ambVolume": 50,
       "songs": [
-        { "name": "Accord de la (entrée)", "file": "morceau-accord-la.mp3", "fadeIn": 5, "ambUnder": false },
-        { "name": "Accord de do (extrait coupé à 8 s)", "file": "morceau-accord-do.mp3", "endAt": 8, "fadeOut": 2 }
+        { "name": "Accord de la (entrée)", "file": "morceau-accord-la.mp3", "fadeIn": 4, "fadeOut": 3 },
+        { "name": "Accord de do (ambiance dessous, coupé à 8 s)", "file": "morceau-accord-do.mp3", "ambUnder": true, "endAt": 8, "fadeOut": 2 }
       ]
     }
   ]
