@@ -515,9 +515,9 @@
   <div class="footer-divider"></div>
   <div class="footer-section">
     <span class="footer-label">Morceau</span>
-    <button class="gbtn gbtn-play" onclick="globalPlay()" title="Lance le morceau sélectionné (surligné en bleu dans la liste). Si un morceau est en pause, reprend la lecture.">&#9654; Lecture</button>
-    <button class="gbtn gbtn-pause" onclick="globalPause()" title="Met en pause le morceau en cours. L'ambiance est aussi mise en pause. Appuyer sur Lecture pour reprendre.">&#10074;&#10074; Pause</button>
-    <button class="gbtn gbtn-stop" onclick="globalStop()" title="Arrête tout : le morceau en cours et l'ambiance. La sélection est réinitialisée.">&#9632; Stop</button>
+    <button class="gbtn gbtn-play" onclick="globalPlay()" title="Lance le morceau sélectionné (surligné en jaune dans la liste). Si un morceau est en pause, reprend la lecture. Raccourci : Espace.">&#9654; Lecture</button>
+    <button class="gbtn gbtn-pause" onclick="globalPause()" title="Met en pause le morceau en cours. L'ambiance est aussi mise en pause. Appuyer sur Lecture pour reprendre. Raccourci : P.">&#10074;&#10074; Pause</button>
+    <button class="gbtn gbtn-stop" onclick="globalStop()" title="Arrête tout : le morceau en cours et l'ambiance. La sélection est réinitialisée. Raccourci : Échap.">&#9632; Stop</button>
   </div>
   <div class="footer-divider"></div>
   <div class="footer-section" id="footerAmb">
@@ -533,12 +533,12 @@
     <h2>Aide — Régie Son</h2>
 
     <h3>Principe général</h3>
-    <p>Ce logiciel permet de gérer la diffusion sonore d'un spectacle organisé en <strong>deux tableaux</strong>, chacun avec ses morceaux et son ambiance sonore de fond.</p>
+    <p>Ce logiciel permet de gérer la diffusion sonore d'un spectacle organisé en <strong>tableaux</strong>, chacun avec ses morceaux et, au besoin, son ambiance sonore de fond. La liste vient du fichier <code>cues.json</code>.</p>
 
     <h3>Sélectionner et lancer un morceau</h3>
     <ul>
       <li><strong>Cliquer sur un morceau</strong> dans la liste pour le sélectionner (surligné en jaune avec le badge <span class="help-badge" style="background:#2a2a0f;color:#cc6">SUIVANT</span>).</li>
-      <li>Appuyer sur le bouton <strong>Lecture</strong> dans la barre du bas pour le lancer.</li>
+      <li>Appuyer sur le bouton <strong>Lecture</strong> dans la barre du bas (ou sur Espace) pour le lancer. La sélection passe alors à la ligne suivante.</li>
       <li>Le morceau en cours est surligné en vert avec le badge <span class="help-badge" style="background:#0f2a0f;color:#6c6">LECTURE</span>.</li>
     </ul>
 
@@ -552,23 +552,24 @@
     <h3>Ambiance sonore</h3>
     <p>Chaque tableau possède une ambiance de fond (une par tableau) qui joue en boucle.</p>
     <ul>
-      <li>Le bouton <strong>♫ Amb</strong> sur chaque morceau contrôle si l'ambiance continue en sourdine pendant ce morceau (vert = activé, gris = désactivé).</li>
-      <li>Quand <strong>Amb est activé</strong> : l'ambiance baisse à 15% du volume pendant le morceau, puis remonte progressivement quand il se termine.</li>
-      <li>Quand <strong>Amb est désactivé</strong> : l'ambiance s'arrête complètement pendant le morceau (utile pour le premier morceau de chaque tableau).</li>
-      <li>Les curseurs <strong>T1</strong> et <strong>T2</strong> dans la barre du bas règlent le volume global de chaque ambiance.</li>
+      <li>Le bouton <strong>♫ Amb</strong> sur chaque morceau contrôle si l'ambiance continue en sourdine pendant ce morceau (vert = activé, gris = désactivé). Il prend effet au prochain lancement du morceau.</li>
+      <li>Quand <strong>Amb est désactivé</strong> (par défaut) : l'ambiance s'efface quand le morceau démarre et revient pendant son fondu de sortie.</li>
+      <li>Quand <strong>Amb est activé</strong> : l'ambiance baisse à 15 % de son volume pendant le morceau, puis remonte quand il se termine.</li>
+      <li>Un morceau marqué « silence après » dans <code>cues.json</code> (<code>noAmbAfter</code>) ne fait pas revenir l'ambiance.</li>
+      <li>Les curseurs <strong>T1</strong>, <strong>T2</strong>… de la barre du bas règlent le volume de l'ambiance de chaque tableau.</li>
     </ul>
 
-    <h3>Fondus (Fade In / Fade Out)</h3>
+    <h3>Fondus d'entrée et de sortie</h3>
     <ul>
-      <li><strong>IN</strong> — Durée du fondu d'entrée en secondes. Le volume monte progressivement au début du morceau. 0 = démarrage immédiat.</li>
-      <li><strong>OUT</strong> — Durée du fondu de sortie en secondes. Le volume baisse avant la fin du morceau et l'ambiance reprend en crossfade. 0 = arrêt net.</li>
+      <li><strong>Entrée</strong> — Durée du fondu d'entrée en secondes. Le volume monte progressivement au début du morceau. 0 = démarrage immédiat.</li>
+      <li><strong>Sortie</strong> — Durée du fondu de sortie en secondes (8 s si <code>cues.json</code> ne dit rien). Le volume baisse avant la fin du morceau et l'ambiance revient en fondu enchaîné. 0 = arrêt net.</li>
       <li>Les zones colorées sur la barre de progression indiquent les zones de fondu : <span style="color:#4682B4">bleue = entrée</span>, <span style="color:#cc6">jaune = sortie</span>.</li>
     </ul>
 
     <h3>Volume</h3>
     <ul>
       <li>Chaque morceau a son propre <strong>curseur de volume</strong> (0–100%). Le changement s'applique immédiatement si le morceau est en lecture.</li>
-      <li>Chaque ligne d'ambiance a aussi un curseur de volume, synchronisé avec les faders T1/T2 du pied de page.</li>
+      <li>Chaque ligne d'ambiance a aussi un curseur de volume, synchronisé avec le curseur de son tableau dans la barre du bas.</li>
     </ul>
 
     <h3>Barre de progression</h3>
@@ -581,7 +582,13 @@
     <h3>Réorganiser les morceaux</h3>
     <ul>
       <li>Chaque morceau a une poignée <span class="help-key">☰</span> à gauche.</li>
-      <li><strong>Maintenir et glisser</strong> la poignée pour échanger la position de deux morceaux dans le même tableau.</li>
+      <li><strong>Glisser</strong> la poignée sur un autre morceau du même tableau pour échanger leurs places, avec leurs réglages. Le changement dure jusqu'au rechargement de la page.</li>
+    </ul>
+
+    <h3>Clavier</h3>
+    <ul>
+      <li><span class="help-key">Espace</span> Lecture · <span class="help-key">P</span> Pause · <span class="help-key">Échap</span> Stop</li>
+      <li><span class="help-key">↑</span> <span class="help-key">↓</span> déplacent la sélection ; <span class="help-key">Tab</span> puis <span class="help-key">Entrée</span> sélectionnent une ligne.</li>
     </ul>
 
     <h3>Ajouter des morceaux depuis l'ordinateur</h3>
@@ -593,13 +600,13 @@
 
     <h3>Indicateurs</h3>
     <ul>
-      <li><span style="color:#4a7">Point vert</span> à côté du nom = fichier audio chargé en cache et prêt à jouer.</li>
-      <li><span style="color:#333">Point gris</span> = fichier en cours de chargement.</li>
-      <li>La barre de chargement en haut indique la progression du pré-chargement de tous les fichiers audio.</li>
+      <li><span style="color:#4a7">Point vert</span> à côté du nom = fichier audio chargé en mémoire : la lecture ne dépend plus du réseau.</li>
+      <li><span style="color:#8a8a9a">Point gris</span> = fichier pas encore chargé.</li>
+      <li>La barre de chargement en haut indique la progression du chargement de tous les fichiers audio, à chaque ouverture de la page.</li>
     </ul>
 
     <h3>Panneau latéral droit</h3>
-    <p>Affiche en grand le nom du morceau en cours ou sélectionné, son état (Lecture, Pause, Fade out, Ambiance, Arrêté), et une barre de progression interactive.</p>
+    <p>Affiche en grand le morceau en cours (ou la sélection quand rien ne joue), son état (Lecture, En pause, Fondu de sortie, Ambiance, Silence, Arrêté) et une barre de progression interactive.</p>
   </div>
 </div>
 
@@ -1433,7 +1440,7 @@ function buildDOM() {
       row.innerHTML = `
         <span class="drag-handle" draggable="true" title="Glisser sur un autre morceau du même tableau pour échanger leurs places">&#9776;</span>
         <span class="song-num" title="Position du morceau dans le tableau">${cue.songIndex + 1}</span>
-        <span class="cache-dot" id="cd-${ci}" title="Indicateur de cache : gris = en cours de chargement, vert = prêt à jouer"></span>
+        <span class="cache-dot" id="cd-${ci}" title="Gris = pas encore chargé, vert = en mémoire, prêt à jouer"></span>
         <span class="song-name" title="Cliquer pour sélectionner ce morceau (surligné en jaune), puis Lecture ou Espace pour le lancer">${esc(cue.name)}</span>
         ${cue.isLocal ? '<span class="local-badge" title="Fichier ajouté depuis votre ordinateur par glisser-déposer — disparaîtra au rechargement de la page">LOCAL</span>' : ''}
         <span class="badge" id="badge-${ci}" style="display:none"></span>
@@ -1570,7 +1577,7 @@ function render() {
       const cd = document.getElementById('cd-' + ci);
       if (cd) {
         cd.classList.toggle('cached', cachedFiles.has(cue.file));
-        cd.title = cachedFiles.has(cue.file) ? 'En cache' : 'Non chargé';
+        cd.title = cachedFiles.has(cue.file) ? 'En mémoire' : 'Non chargé';
       }
     }
   });
