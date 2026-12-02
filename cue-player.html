@@ -1269,11 +1269,15 @@ audioSong.addEventListener('ended', () => {
     if (ambCue) {
       const tabName = TABLEAUX[ambCue.tableau].name.split(' — ')[1] || TABLEAUX[ambCue.tableau].name;
       setStatus('ambiance', 'Ambiance', tabName + ' (boucle)');
+      document.getElementById('nowTitle').textContent = 'Ambiance';
+      document.getElementById('nowSub').textContent = tabName;
     }
   } else if (noAmbAfter) {
     // An ambiance kept under the song (Amb on) must not survive into the silence
     if (!audioAmb.paused) fadeAudio(audioAmb, audioAmb.volume, 0, 300).then(() => { audioAmb.pause(); ambPlaying = false; render(); });
     setStatus('stopped', 'Silence', 'Fin du morceau — aucune ambiance');
+    document.getElementById('nowTitle').textContent = 'Silence';
+    document.getElementById('nowSub').textContent = selectedCue >= 0 ? 'Suivant : ' + CUE_LIST[selectedCue].name : '';
   }
 
   render();

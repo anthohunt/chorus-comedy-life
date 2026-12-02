@@ -97,6 +97,7 @@ test('noAmbAfter keeps the ambience silent through the fade-out and after', asyn
   const e = await etat(page);
   assert.equal(e.ambPaused, true);
   assert.equal(e.status, 'Silence');
+  assert.equal(e.title, 'Silence');
   await page.close();
 });
 
@@ -110,6 +111,7 @@ test('without Amb the ambience stops under a song and comes back in its fade-out
   await attendre(page, () => !audioAmb.paused);
   await attendre(page, () => !songPlaying);
   await attendre(page, () => Math.abs(audioAmb.volume - 0.4) < 0.02);
+  assert.equal((await etat(page)).title, 'Ambiance');
   await page.close();
 });
 
