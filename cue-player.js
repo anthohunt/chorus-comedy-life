@@ -1,6 +1,6 @@
-// Régie son — behaviour of cue-player.html: cue list, playback, fades, ambience, keyboard
+// Sound desk — behaviour of cue-player.html: cue list, playback, fades, ambience, keyboard
 // ═══════════════════════════════════════════════════
-// DONNÉES
+// DATA (French field names come from cues.json: tableau = scene)
 // ═══════════════════════════════════════════════════
 
 let TABLEAUX = []; // chargé depuis cues.json au démarrage (voir INIT)
@@ -194,7 +194,7 @@ function resetSongBar(ci) {
 
 
 // ═══════════════════════════════════════════════════
-// ÉTAT
+// STATE
 // ═══════════════════════════════════════════════════
 
 const audioAmb = document.getElementById('audioAmbiance');
@@ -298,7 +298,7 @@ function findNextSong(fromCueIdx) {
   return -1;
 }
 
-// Find next cue of any type (used for auto-advance after Lecture click)
+// Find next cue of any type (used for auto-advance after Play click)
 function findNextCue(fromCueIdx) {
   if (fromCueIdx + 1 < CUE_LIST.length) return fromCueIdx + 1;
   return -1;
@@ -793,7 +793,7 @@ async function globalStop() {
 }
 
 // ═══════════════════════════════════════════════════
-// INTERFACE
+// USER INTERFACE
 // ═══════════════════════════════════════════════════
 
 const AMB_ON_TITLE = "Amb activé : l'ambiance reste sous ce morceau à 15 % de son volume. Cliquer pour désactiver (prend effet au prochain lancement).";
@@ -1349,7 +1349,7 @@ cueListEl.addEventListener('drop', (e) => {
 });
 
 // ═══════════════════════════════════════════════════
-// CLAVIER — Espace : Lecture · P : Pause · Échap : Stop · ↑ ↓ : sélection
+// KEYBOARD — Space: play · P: pause · Escape: stop · ↑ ↓: selection
 // ═══════════════════════════════════════════════════
 
 function moveSelection(step) {

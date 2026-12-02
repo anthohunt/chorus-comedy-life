@@ -23,6 +23,7 @@
 ### Changed
 - Zoom allowed on phones; secondary text reaches a 4.5:1 contrast.
 - French interface wording: "Fondu de sortie", "Entrée", "Sortie" instead of "Fade out", "IN", "OUT".
+- The 81 KB single page is split into `cue-player.html`, `cue-player.css` and `cue-player.js`; duplicated code is factored.
 - Sample sounds passed through `masteriser.sh`; new screenshot and clip recorded from the repository itself.
 
 ## 1.0.0 — 26 October 2026
