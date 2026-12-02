@@ -25,7 +25,7 @@
 
 ![Architecture : les morceaux sont coupés et normalisés par masteriser.sh, puis déposés dans sons/ ; server.py sert la page, cues.json et tous les MP3 à la régie dans le navigateur, qui lit la liste et joue un morceau par clic sur la sono de la salle ; une instance de test fait tourner le même code avec un bandeau rouge](docs/architecture.fr.svg)
 
-Trois fichiers font le travail : `cue-player.html` (toute la régie, en HTML, CSS et JavaScript sans compilation), `server.py` (bibliothèque standard Python seulement : la page, la liste et les fichiers audio avec requêtes Range) et `outils/masteriser.sh` (ffmpeg).
+La régie, c'est `cue-player.html` avec `cue-player.css` et `cue-player.js` (HTML, CSS et JavaScript sans compilation) ; deux programmes la servent et la préparent : `server.py` (bibliothèque standard Python seulement : la page, la liste et les fichiers audio avec requêtes Range) et `outils/masteriser.sh` (ffmpeg).
 
 ## Déploiement
 

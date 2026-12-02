@@ -58,6 +58,13 @@ class TestServeur(unittest.TestCase):
         self.assertIn(b"<body>", corps)
         self.assertNotIn(b"#b00020", corps)  # no banner by default
 
+    def test_css_et_js(self):
+        for chemin, type_ in (("/cue-player.css", "text/css"), ("/cue-player.js", "text/javascript")):
+            r, corps = self.srv.get(chemin)
+            self.assertEqual(r.status, 200, chemin)
+            self.assertIn(type_, r.getheader("Content-Type"))
+            self.assertGreater(len(corps), 1000)
+
     def test_cues_json(self):
         r, corps = self.srv.get("/cues.json")
         self.assertEqual(r.status, 200)

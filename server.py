@@ -1,4 +1,4 @@
-"""Serveur de la régie son : sert cue-player.html, cues.json et les fichiers audio (avec requêtes Range,
+"""Serveur de la régie son : sert cue-player.html (avec son CSS et son JS), cues.json et les fichiers audio (avec requêtes Range,
 nécessaires pour se déplacer dans un morceau).
 
   python3 server.py [--port 8080] [--audio sons] [--cues cues.json] [--bind 127.0.0.1] [--banner TEXTE]
@@ -15,6 +15,7 @@ import sys
 import urllib.parse
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+FICHIERS_PAGE = {"/cue-player.css": "text/css; charset=utf-8", "/cue-player.js": "text/javascript; charset=utf-8"}
 
 
 def creer_handler(dossier_audio, banniere, fichier_cues=None):
@@ -38,6 +39,9 @@ def creer_handler(dossier_audio, banniere, fichier_cues=None):
             chemin = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
             if chemin in ("", "/"):
                 return self.envoyer_page(avec_corps)
+            if chemin in FICHIERS_PAGE:
+                with open(os.path.join(ICI, chemin[1:]), "rb") as f:
+                    return self.envoyer_octets(f.read(), FICHIERS_PAGE[chemin], avec_corps)
             if chemin == "/cues.json":
                 with open(fichier_cues, "rb") as f:
                     return self.envoyer_octets(f.read(), "application/json", avec_corps)

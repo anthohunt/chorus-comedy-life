@@ -31,7 +31,7 @@
 
 </details>
 
-Three files do the work: `cue-player.html` (the whole desk, plain HTML, CSS and JavaScript, no build step), `server.py` (Python standard library only: the page, the list and the audio files with Range requests) and `outils/masteriser.sh` (ffmpeg).
+The desk is `cue-player.html` with `cue-player.css` and `cue-player.js` (plain HTML, CSS and JavaScript, no build step); two programs serve and prepare it: `server.py` (Python standard library only: the page, the list and the audio files with Range requests) and `outils/masteriser.sh` (ffmpeg).
 
 ## Deployment
 
