@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  tests:
+  python:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -24,3 +24,15 @@ jobs:
         run: shellcheck outils/masteriser.sh
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: npm run test:e2e
