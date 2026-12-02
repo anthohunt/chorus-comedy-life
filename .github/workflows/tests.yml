@@ -20,5 +20,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Lint the shell script
+        run: shellcheck outils/masteriser.sh
       - name: Run tests
         run: python -m unittest discover -s tests -v

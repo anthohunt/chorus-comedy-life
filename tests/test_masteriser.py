@@ -72,6 +72,17 @@ class TestMasteriser(unittest.TestCase):
         r = self.lancer()
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("masteriser.sh ENTREE", r.stdout)
+        self.assertNotIn("set -euo", r.stdout)
+
+    def test_valeur_manquante(self):
+        r = self.lancer(self.entree, os.path.join(self.tmp.name, "x.mp3"), "--debut")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("valeur manquante", r.stderr)
+
+    def test_valeur_non_numerique(self):
+        r = self.lancer(self.entree, os.path.join(self.tmp.name, "x.mp3"), "--fondu-sortie", "1); print(1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("valeur numérique attendue", r.stderr)
 
 
 if __name__ == "__main__":
